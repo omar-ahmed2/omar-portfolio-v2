@@ -1,0 +1,142 @@
+import { Brush, Mark } from '../components/Brush'
+import { Icon } from '../components/Icon'
+import { Marquee } from '../components/Marquee'
+import { MINI_ROWS, type Dict, type Lang } from '../data/content'
+import { TechChip } from '../components/TechChip'
+import { STATS, STACK_GROUPS } from '../data/tech'
+
+/** Hero A (default): cut-out portrait centred, one very large word behind it, floating cards around. */
+function HeroCut({ t, lang }: { t: Dict; lang: Lang }) {
+  const opt = new URLSearchParams(window.location.search).get('opt') || '1'
+  const photo = opt === '1' ? 'fade' : opt === '3' ? 'scene' : 'grade'
+  return (
+    <div className="hc" data-opt={opt}>
+      <p className="eyebrow hc-eyebrow">{t.eyebrow}</p>
+
+      <div className="hc-word" aria-hidden="true">
+        <span className="hc-w1">{t.name1}</span>
+        <span className="hc-w2">{t.name2}</span>
+      </div>
+
+      <div className="hc-photo">
+        <span className="hc-photo-in">
+          <img src={`/assets/omar-${photo}.webp`} alt="Omar Ahmed" width={881} height={1404} />
+          {opt === '3' && <i className="hc-scene" aria-hidden="true" />}
+        </span>
+      </div>
+
+      <div className="hc-left">
+        <h1 className="hc-sr">
+          {t.name1} {t.name2}
+        </h1>
+        <p className="hero-sub">
+          {t.subPre} <b>{t.subBold}</b> {t.subMid} <Mark>{t.subMark}</Mark> {t.subPost}
+        </p>
+        <div className="hero-cta">
+          <a className="btn solid pill" href="#work">
+            {t.cta1}
+            <Icon name="arrow-up-left" />
+          </a>
+          <a className="btn ghost" href="#contact">
+            {t.cta2}
+          </a>
+        </div>
+      </div>
+
+      <div className="hc-side">
+        <span className="fcard fcard-avail">
+          <span className="dot" />
+          {t.marquee[0]}
+        </span>
+        <div className="fcard fcard-stack">
+          {STACK_GROUPS[0].items.slice(0, 3).concat(STACK_GROUPS[1].items.slice(0, 1)).map(s => (
+            <TechChip key={s.name} icon={s.icon} label={s.name} size="sm" />
+          ))}
+        </div>
+        <div className="fcard fcard-stat">
+          <b>{STATS[1].num}</b>
+          <span>{STATS[1].label[lang]}</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Hero B (?hero=type): the typographic hero we already had. */
+function HeroType({ t, lang }: { t: Dict; lang: Lang }) {
+  return (
+    <div className="hero">
+      <span className="ast" style={{ top: '14%', insetInlineEnd: '6%', fontSize: 90 }}>
+        ✳
+      </span>
+      <span className="orb o1" style={{ top: '22%', insetInlineStart: '8%' }} />
+      <span className="orb o2" style={{ bottom: '18%', insetInlineEnd: '14%' }} />
+      <p className="eyebrow">{t.eyebrow}</p>
+      <h1 className="hero-name">
+        <span>{t.name1}</span>{' '}
+        <span className="hl">
+          <span>{t.name2}</span>
+          <Brush />
+        </span>
+      </h1>
+      <p className="hero-sub">
+        {t.subPre} <b>{t.subBold}</b> {t.subMid} <Mark>{t.subMark}</Mark> {t.subPost}
+      </p>
+      <div className="hero-cta">
+        <a className="btn solid pill" href="#work">
+          {t.cta1}
+          <Icon name="arrow-up-left" />
+        </a>
+        <a className="btn ghost" href="#contact">
+          {t.cta2}
+        </a>
+      </div>
+    </div>
+  )
+}
+
+export function Home({ t, lang }: { t: Dict; lang: Lang }) {
+  const hero = new URLSearchParams(window.location.search).get('hero')
+  return (
+    <section id="home">
+      {hero === 'type' ? <HeroType t={t} lang={lang} /> : <HeroCut t={t} lang={lang} />}
+      <Marquee items={t.marquee} />
+
+      <div className="strip statbar reveal" data-stagger>
+        {STATS.map(s => (
+          <div className="stat-cell" key={s.num}>
+            <span className="stat-num">{s.num}</span>
+            <span className="stat-lbl">{s.label[lang]}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="strip reveal">
+        <p className="role-line">
+          <span className="at">{t.roleLabel}</span>
+          <br />
+          CTO <span className="at">@</span> <span className="lime">ELKAWERA</span>
+        </p>
+        <p className="stat-txt">{t.roleDesc}</p>
+      </div>
+
+      <div className="strip reveal">
+        <p className="stack-cap">{t.expCap}</p>
+        <div data-stagger>
+          {MINI_ROWS.map((r, i) => (
+            <div className="mini-row" key={i}>
+              <span className="mini-ico">
+                <Icon name={r.icon} />
+              </span>
+              <div className="mini-main">
+                <b>{r.title[lang]}</b>
+                <span>{r.sub[lang]}</span>
+              </div>
+              <span className="mini-when">{r.when[lang]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

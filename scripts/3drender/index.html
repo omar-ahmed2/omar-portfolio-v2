@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<script src="./icons.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const S = 512;
+const key = new URLSearchParams(location.search).get('k');
+const PLATE = new URLSearchParams(location.search).get('plate') === '1';
+const GLYPH_ON_PLATE = new URLSearchParams(location.search).get('glyph');
+const spec = window.ICONS[key];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(S, S);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.92;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
+camera.position.set(0, 0, 46);
+
+// --- glyph geometry ---
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${spec.paths.map(d => `<path d="${d}"/>`).join('')}</svg>`;
+const parsed = new SVGLoader().parse(svg);
+const shapes = [];
+for (const p of parsed.paths) shapes.push(...SVGLoader.createShapes(p));
+
+const extrude = { depth: 2.1, bevelEnabled: true, bevelThickness: 0.34, bevelSize: 0.30, bevelSegments: 4, curveSegments: 12 };
+const geoms = shapes.map(s => new THREE.ExtrudeGeometry(s, extrude));
+const merged = new THREE.Group();
+geoms.forEach(g => merged.add(new THREE.Mesh(g)));
+
+// svg y axis points down -> flip, then centre + scale to fit
+const box = new THREE.Box3();
+merged.children.forEach(m => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
+const size = new THREE.Vector3(); box.getSize(size);
+const centre = new THREE.Vector3(); box.getCenter(centre);
+const fit = 15.5 / Math.max(size.x, size.y);
+const glyph = new THREE.Group();
+merged.children.forEach(m => {
+  m.geometry.translate(-centre.x, -centre.y, -centre.z);
+  const c = new THREE.Color(spec.color);
+  const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  const darkBrand = lum < 0.05;
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: darkBrand ? new THREE.Color('#a7adb6') : c,
+    roughness: darkBrand ? 0.26 : 0.40,
+    metalness: darkBrand ? 0.55 : 0.0,
+    clearcoat: darkBrand ? 0.5 : 0.75,
+    clearcoatRoughness: 0.18,
+    envMapIntensity: darkBrand ? 1.1 : 0.85,
+  });
+  const mesh = new THREE.Mesh(m.geometry, mat);
+  glyph.add(mesh);
+});
+glyph.scale.set(fit, -fit, fit);
+glyph.position.set(0, 0, 0);
+glyph.rotation.set(0.26, -0.42, 0.03);
+
+let holder_plate = null;
+if (PLATE) {
+  const R = 8.6, rad = 2.3;
+  const sh = new THREE.Shape();
+  sh.moveTo(-R + rad, -R);
+  sh.lineTo(R - rad, -R); sh.quadraticCurveTo(R, -R, R, -R + rad);
+  sh.lineTo(R, R - rad);  sh.quadraticCurveTo(R, R, R - rad, R);
+  sh.lineTo(-R + rad, R); sh.quadraticCurveTo(-R, R, -R, R - rad);
+  sh.lineTo(-R, -R + rad);sh.quadraticCurveTo(-R, -R, -R + rad, -R);
+  const pg = new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.42, bevelSegments: 5, curveSegments: 14 });
+  pg.translate(0, 0, -1.6);
+  const pmat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(spec.color), roughness: 0.38, metalness: 0.0, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.9 });
+  const plate = new THREE.Mesh(pg, pmat);
+  glyph.scale.set(fit * 0.58, -fit * 0.58, fit * 0.58);
+  glyph.position.set(0, 0, 0.9);
+  const gm = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(GLYPH_ON_PLATE || '#1c2400'), roughness: 0.32, metalness: 0.0, clearcoat: 0.9, clearcoatRoughness: 0.12, envMapIntensity: 1.0 });
+  glyph.traverse(o => { if (o.isMesh) o.material = gm; });
+  holder_plate = plate;
+}
+
+const holder = new THREE.Group();
+if (typeof holder_plate !== 'undefined' && holder_plate) holder.add(holder_plate);
+holder.add(glyph);
+scene.add(holder);
+
+// --- contact shadow sprite ---
+const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+const ctx = cv.getContext('2d');
+const grd = ctx.createRadialGradient(128, 128, 4, 128, 128, 126);
+grd.addColorStop(0, 'rgba(0,0,0,0.62)');
+grd.addColorStop(0.45, 'rgba(0,0,0,0.30)');
+grd.addColorStop(1, 'rgba(0,0,0,0)');
+ctx.fillStyle = grd; ctx.fillRect(0, 0, 256, 256);
+const shadow = new THREE.Mesh(
+  new THREE.PlaneGeometry(1, 1),
+  new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false })
+);
+shadow.scale.set(21, 7.5, 1);
+shadow.position.set(1.2, -9.6, -9);
+scene.add(shadow);
+
+// --- lights ---
+const key1 = new THREE.DirectionalLight(0xffffff, 1.9); key1.position.set(9, 12, 14); scene.add(key1);
+const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-12, -4, 8); scene.add(rim);
+const fill = new THREE.AmbientLight(0xffffff, 0.35); scene.add(fill);
+
+renderer.render(scene, camera);
+renderer.render(scene, camera);
+document.title = 'done';
+window.__ready = true;
+</script>
+</body></html>
