@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Backdrop } from './components/Backdrop'
 import { Topbar } from './components/Topbar'
 import { Home } from './sections/Home'
@@ -25,6 +26,14 @@ function BrushFilter() {
 export default function App() {
   const { lang, theme, t, toggleLang, toggleTheme, snap, only } = useSite()
   useAnimations(snap, [lang, theme])
+
+  /* the floating dock steps aside while the top of the page is on screen (short phones) */
+  useEffect(() => {
+    const onScroll = () => document.body.classList.toggle('at-top', window.scrollY < 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <>
