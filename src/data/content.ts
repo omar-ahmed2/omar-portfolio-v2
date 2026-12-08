@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
       { name: 'Realtime', icon: 'socketdotio' },
     ],
     url: 'https://elkawera.com',
-    img: '/assets/proj/elkawera.png',
+    img: '/assets/proj/elkawera.webp',
   },
   {
     num: '02',
@@ -205,7 +205,7 @@ export const PROJECTS: Project[] = [
       { name: 'Supabase', icon: 'supabase' },
     ],
     url: 'https://tatab3ny.vercel.app/',
-    img: '/assets/proj/tatab3ny.png',
+    img: '/assets/proj/tatab3ny.webp',
   },
   {
     num: '03',
@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
       { name: 'Tailwind', icon: 'tailwindcss' },
     ],
     url: 'https://career-sync-beta.vercel.app/',
-    img: '/assets/proj/careersync.png',
+    img: '/assets/proj/careersync.webp',
   },
 ]
 

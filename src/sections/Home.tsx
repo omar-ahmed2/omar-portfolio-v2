@@ -20,7 +20,30 @@ function HeroCut({ t, lang }: { t: Dict; lang: Lang }) {
 
       <div className="hc-photo">
         <span className="hc-photo-in">
-          <img src={`/assets/omar-${photo}.webp`} alt="Omar Ahmed" width={881} height={1404} />
+          {photo === 'fade' ? (
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/assets/portrait/omar-fade-440.avif 440w, /assets/portrait/omar-fade-660.avif 660w, /assets/portrait/omar-fade-881.avif 881w"
+                sizes="(max-width:960px) 240px, 440px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/assets/portrait/omar-fade-440.webp 440w, /assets/portrait/omar-fade-660.webp 660w, /assets/portrait/omar-fade-881.webp 881w"
+                sizes="(max-width:960px) 240px, 440px"
+              />
+              <img
+                src="/assets/portrait/omar-fade-660.webp"
+                alt="Omar Ahmed"
+                width={881}
+                height={1404}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          ) : (
+            <img src={`/assets/omar-${photo}.webp`} alt="Omar Ahmed" width={881} height={1404} loading="lazy" decoding="async" />
+          )}
           {opt === '3' && <i className="hc-scene" aria-hidden="true" />}
         </span>
       </div>
@@ -54,7 +77,7 @@ function HeroCut({ t, lang }: { t: Dict; lang: Lang }) {
           ))}
         </div>
         <div className="fcard fcard-stat">
-          <b>{STATS[1].num}</b>
+          <b data-count={STATS[1].num}>{STATS[1].num}</b>
           <span>{STATS[1].label[lang]}</span>
         </div>
       </div>
@@ -105,7 +128,7 @@ export function Home({ t, lang }: { t: Dict; lang: Lang }) {
       <div className="strip statbar reveal" data-stagger>
         {STATS.map(s => (
           <div className="stat-cell" key={s.num}>
-            <span className="stat-num">{s.num}</span>
+            <span className="stat-num" data-count={s.num}>{s.num}</span>
             <span className="stat-lbl">{s.label[lang]}</span>
           </div>
         ))}

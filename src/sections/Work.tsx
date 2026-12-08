@@ -10,7 +10,10 @@ export function Work({ t, lang }: { t: Dict; lang: Lang }) {
       {PROJECTS.map(p => (
         <article className="wrow" key={p.num} data-stagger>
           <a className="wshot" href={p.url} target="_blank" rel="noopener">
-            <img src={p.img} alt={p.name.en} loading="lazy" />
+            <picture>
+              <source type="image/avif" srcSet={p.img.replace(/\.webp$/, '-800.avif')} />
+              <img src={p.img} alt={p.name.en} width={1280} height={800} loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div>
             <span className="w-num">
