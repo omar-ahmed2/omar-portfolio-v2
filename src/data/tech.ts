@@ -70,12 +70,6 @@ export const XP_TAGS: Record<string, Tech[]> = {
     { name: 'Tailwind', icon: 'tailwindcss' },
     { name: 'Bootstrap', icon: 'bootstrap' },
   ],
-  ELKAWERA: [
-    { name: 'React', icon: 'react' },
-    { name: 'TypeScript', icon: 'typescript' },
-    { name: 'Vite', icon: 'vite' },
-    { name: 'Tailwind CSS', icon: 'tailwindcss' },
-  ],
   DEPI: [
     { name: 'React', icon: 'react' },
     { name: 'Socket.IO', icon: 'socketdotio' },

@@ -130,9 +130,9 @@ export interface LocalText { ar: string; en: string }
 export const MINI_ROWS: MiniRow[] = [
   {
     icon: 'briefcase',
-    title: { ar: 'ELKAWERA · شريك مؤسس ومدير تقني', en: 'ELKAWERA · Co-Founder & CTO' },
-    sub: { ar: 'منصة كورة شوارع باستخدام React وTypeScript', en: 'Street-football platform built with React and TypeScript' },
-    when: { ar: 'حالي', en: 'now' },
+    title: { ar: 'Codveda Technologies · متدرّب واجهات', en: 'Codveda Technologies · Front-End Intern' },
+    sub: { ar: 'واجهات React للموبايل وربطها بـ REST APIs', en: 'Mobile-first React interfaces and REST API integration' },
+    when: { ar: 'بدأت مارس 2026', en: 'Started Mar 2026' },
   },
   {
     icon: 'code-xml',
@@ -226,15 +226,6 @@ export const XP: XpRow[] = [
     desc: { ar: 'بنيت تطبيقات ويب بصفحة واحدة بتصميم مناسب للموبايل. ربطت الواجهات بـ REST APIs وحسّنت تحميل الصور والأصول قبل النشر على Vercel وNetlify.', en: 'Built mobile-first React single-page apps, connected them to REST APIs, and used image compression and lazy loading before deploying to Vercel and Netlify.' },
     url: 'https://codveda.com/internships/',
     when: { ar: 'بدأت مارس 2026', en: 'Started Mar 2026' },
-    whenBold: true,
-  },
-  {
-    icon: 'shield',
-    co: 'ELKAWERA',
-    role: { ar: 'شريك مؤسس ومدير تقني', en: 'Co-Founder & CTO' },
-    desc: { ar: 'بقود تطوير المنتج ومعمارية تطبيق الويب القابل للتثبيت، اللي بيربط تسجيل اللاعبين وإدارة الفرق والبطولات ببطاقات تقييم اللاعبين.', en: 'I lead product development and the installable web app architecture, connecting player registration, team management and tournaments with player rating cards.' },
-    url: 'https://elkawera.com/',
-    when: { ar: 'حالي', en: 'now' },
     whenBold: true,
   },
   {
