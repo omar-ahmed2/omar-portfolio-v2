@@ -1,6 +1,8 @@
 // Generated from src/assets/icons-* (Lucide ISC + Simple Icons CC0). Regenerate with scripts if icons change.
 export interface IconDef { body: string; fill: boolean }
 export const ICONS: Record<string, IconDef> = {
+  instagram: { body: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>', fill: false },
+  tiktok: { body: '<path d="M14 3v12a4 4 0 1 1-4-4m4-8c.7 3 2.5 4.5 5 5"/>', fill: false },
   "googlegemini": {
     "body": "<path d=\"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81\"/>",
     "fill": true

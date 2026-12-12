@@ -536,3 +536,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .nav-dock{transition:transform .3s ease,opacity .3s ease}
   body.at-top .nav-dock{transform:translate(-50%,240%);opacity:0;pointer-events:none}
 }
+
+/* Use the existing type and link treatment for portfolio sources. */
+.role-line a,.x-co a,.ea-row b a{color:inherit;text-decoration:none}
+.role-line a.lime{color:var(--lime)}
+.role-line a:hover,.x-co a:hover,.ea-row b a:hover{text-decoration:underline}

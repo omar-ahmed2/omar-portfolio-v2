@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon'
 import { Marquee } from '../components/Marquee'
 import { MINI_ROWS, type Dict, type Lang } from '../data/content'
 import { TechChip } from '../components/TechChip'
-import { STATS, STACK_GROUPS } from '../data/tech'
+import { HIGHLIGHTS, STACK_GROUPS } from '../data/tech'
 
 /** Hero A (default): cut-out portrait centred, one very large word behind it, floating cards around. */
 function HeroCut({ t, lang, opt }: { t: Dict; lang: Lang; opt: string }) {
@@ -76,8 +76,8 @@ function HeroCut({ t, lang, opt }: { t: Dict; lang: Lang; opt: string }) {
           ))}
         </div>
         <div className="fcard fcard-stat">
-          <b data-count={STATS[1].num}>{STATS[1].num}</b>
-          <span>{STATS[1].label[lang]}</span>
+          <b>{HIGHLIGHTS[1].value}</b>
+          <span>{HIGHLIGHTS[1].label[lang]}</span>
         </div>
       </div>
     </div>
@@ -125,9 +125,9 @@ export function Home({ t, lang, query }: { t: Dict; lang: Lang; query: URLSearch
       <Marquee items={t.marquee} />
 
       <div className="strip statbar reveal" data-stagger>
-        {STATS.map(s => (
-          <div className="stat-cell" key={s.num}>
-            <span className="stat-num" data-count={s.num}>{s.num}</span>
+        {HIGHLIGHTS.map(s => (
+          <div className="stat-cell" key={s.value}>
+            <span className="stat-num" lang="en">{s.value}</span>
             <span className="stat-lbl">{s.label[lang]}</span>
           </div>
         ))}
@@ -137,7 +137,7 @@ export function Home({ t, lang, query }: { t: Dict; lang: Lang; query: URLSearch
         <p className="role-line">
           <span className="at">{t.roleLabel}</span>
           <br />
-          CTO <span className="at">@</span> <span className="lime">ELKAWERA</span>
+          {lang === 'ar' ? 'شريك مؤسس ومدير تقني' : 'Co-Founder & CTO'} <span className="at">@</span> <a className="lime" href="https://elkawera.com/" target="_blank" rel="noopener">ELKAWERA</a>
         </p>
         <p className="stat-txt">{t.roleDesc}</p>
       </div>

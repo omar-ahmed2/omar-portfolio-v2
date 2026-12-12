@@ -1,4 +1,4 @@
-import type { Lang } from './data/content'
+import { PROJECTS, PROFILES, type Lang } from './data/content'
 
 export const origin = 'https://omar-portfolio-v2.vercel.app'
 export const languagePath = { en: '/', ar: '/ar/' } as const
@@ -43,21 +43,25 @@ export function structuredProfile(lang: Lang) {
     name: local.title,
     description: local.description,
     inLanguage: lang,
+    mentions: PROJECTS.map(project => ({
+      '@type': 'SoftwareApplication',
+      name: project.name[lang],
+      url: project.url,
+      description: project.desc[lang],
+    })),
     mainEntity: {
       '@type': 'Person',
       '@id': `${origin}/#omar-ahmed`,
       url: `${origin}/`,
       name: local.name,
-      alternateName: seo[lang === 'ar' ? 'en' : 'ar'].name,
+      alternateName: [seo[lang === 'ar' ? 'en' : 'ar'].name, 'عمر احمد'],
       jobTitle: local.jobTitle,
       description: local.description,
       image: `${origin}/assets/portrait/omar-fade-660.webp`,
-      sameAs: [
-        'https://github.com/omar-ahmed2',
-        'https://www.instagram.com/omar_ahmed__2004/',
-      ],
+      sameAs: PROFILES.map(profile => profile.url),
+      homeLocation: { '@type': 'City', name: 'Cairo', containedInPlace: { '@type': 'Country', name: 'Egypt' } },
       worksFor: { '@type': 'Organization', name: 'ELKAWERA', url: 'https://elkawera.com/' },
-      knowsAbout: 'React',
+      knowsAbout: ['React', 'TypeScript', 'Front-End Development'],
     },
   }
 }

@@ -9,8 +9,8 @@ export const STACK_HEAD = {
   kicker: { ar: 'اللي ببني بيه', en: 'What I build with' } as LocalText,
   title: { ar: 'التقنيات', en: 'Stack' } as LocalText,
   note: {
-    ar: 'كل أداة هنا موجودة في مشروع حقيقي فوق، مش لستة من كورس.',
-    en: 'Every tool here shows up in a real project above, not a course syllabus.',
+    ar: 'بستخدم React وTypeScript للواجهات، وSocket.IO للمحادثة اللحظية، وCapacitor عشان فاكر يشتغل على أندرويد.',
+    en: 'React and TypeScript for front-end work, Socket.IO for real-time chat, and Capacitor to bring Fakkr to Android.',
   } as LocalText,
 }
 
@@ -55,13 +55,12 @@ export const STACK_GROUPS: StackGroup[] = [
   },
 ]
 
-/* ---------------- numbers strip: only figures already in the approved content ---------------- */
-export interface Stat { num: string; label: LocalText }
-export const STATS: Stat[] = [
-  { num: '5,000+', label: { ar: 'مستخدم متزامن على تطبيق شات لحظي', en: 'concurrent users on a realtime chat app' } },
-  { num: '8', label: { ar: 'نظام شغال في الإنتاج', en: 'live systems in production' } },
-  { num: '2', label: { ar: 'سنة في بناء واجهات React', en: 'years shipping React interfaces' } },
-]
+/* ---------------- factual keywords in the existing hero strip ---------------- */
+export const HIGHLIGHTS = [
+  { value: 'React', label: { ar: 'واجهات ويب بالعربي والإنجليزي', en: 'Bilingual web interfaces' } },
+  { value: 'PWA', label: { ar: 'تطبيق ويب قابل للتثبيت لمنصة ELKAWERA', en: 'Installable web app at ELKAWERA' } },
+  { value: 'Web', label: { ar: 'وأندرويد لتطبيق فاكر', en: 'and Android for Fakkr' } },
+] as const
 
 /* ---------------- tech glyphs under each job row ---------------- */
 export const XP_TAGS: Record<string, Tech[]> = {
@@ -75,9 +74,10 @@ export const XP_TAGS: Record<string, Tech[]> = {
     { name: 'React', icon: 'react' },
     { name: 'TypeScript', icon: 'typescript' },
     { name: 'Vite', icon: 'vite' },
-    { name: 'Socket.IO', icon: 'socketdotio' },
+    { name: 'Tailwind CSS', icon: 'tailwindcss' },
   ],
   DEPI: [
+    { name: 'React', icon: 'react' },
     { name: 'Socket.IO', icon: 'socketdotio' },
     { name: 'Vite', icon: 'vite' },
     { name: 'Tailwind', icon: 'tailwindcss' },

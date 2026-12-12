@@ -14,7 +14,7 @@ function EaBlock({ icon, title, rows, lang }: { icon: string; title: string; row
       {rows.map((r, i) => (
         <div className="ea-row" key={i}>
           <span className="yr">{r.year[lang]}</span>
-          <b>{r.title[lang]}</b>
+          <b>{r.url ? <a href={r.url} target="_blank" rel="noopener">{r.title[lang]}</a> : r.title[lang]}</b>
           <span>{r.sub[lang]}</span>
         </div>
       ))}
@@ -32,7 +32,7 @@ export function Experience({ t, lang }: { t: Dict; lang: Lang }) {
             <Icon name={x.icon} />
           </span>
           <div>
-            <div className="x-co">{x.co}</div>
+            <div className="x-co"><a href={x.url} target="_blank" rel="noopener">{x.co}</a></div>
             <div className="x-role">{x.role[lang]}</div>
             <p className="x-desc">{x.desc[lang]}</p>
             <div className="w-tags">
