@@ -57,6 +57,7 @@ body{
 .toggles{display:flex;gap:10px}
 .tbtn{font-family:'ThmS';font-size:13px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;
   padding:7px 16px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.tbtn[href]{text-decoration:none}
 .tbtn:hover{color:var(--ink);border-color:var(--ink)}
 .tbtn svg{width:15px;height:15px}
 

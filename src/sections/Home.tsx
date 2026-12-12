@@ -6,8 +6,7 @@ import { TechChip } from '../components/TechChip'
 import { STATS, STACK_GROUPS } from '../data/tech'
 
 /** Hero A (default): cut-out portrait centred, one very large word behind it, floating cards around. */
-function HeroCut({ t, lang }: { t: Dict; lang: Lang }) {
-  const opt = new URLSearchParams(window.location.search).get('opt') || '1'
+function HeroCut({ t, lang, opt }: { t: Dict; lang: Lang; opt: string }) {
   const photo = opt === '1' ? 'fade' : opt === '3' ? 'scene' : 'grade'
   return (
     <div className="hc" data-opt={opt}>
@@ -34,15 +33,15 @@ function HeroCut({ t, lang }: { t: Dict; lang: Lang }) {
               />
               <img
                 src="/assets/portrait/omar-fade-660.webp"
-                alt="Omar Ahmed"
+                alt={t.footerName}
                 width={881}
                 height={1404}
-                fetchPriority="high"
+                {...{ fetchpriority: 'high' }}
                 decoding="async"
               />
             </picture>
           ) : (
-            <img src={`/assets/omar-${photo}.webp`} alt="Omar Ahmed" width={881} height={1404} loading="lazy" decoding="async" />
+            <img src={`/assets/omar-${photo}.webp`} alt={t.footerName} width={881} height={1404} loading="lazy" decoding="async" />
           )}
           {opt === '3' && <i className="hc-scene" aria-hidden="true" />}
         </span>
@@ -118,11 +117,11 @@ function HeroType({ t, lang }: { t: Dict; lang: Lang }) {
   )
 }
 
-export function Home({ t, lang }: { t: Dict; lang: Lang }) {
-  const hero = new URLSearchParams(window.location.search).get('hero')
+export function Home({ t, lang, query }: { t: Dict; lang: Lang; query: URLSearchParams }) {
+  const hero = query.get('hero')
   return (
     <section id="home">
-      {hero === 'type' ? <HeroType t={t} lang={lang} /> : <HeroCut t={t} lang={lang} />}
+      {hero === 'type' ? <HeroType t={t} lang={lang} /> : <HeroCut t={t} lang={lang} opt={query.get('opt') || '1'} />}
       <Marquee items={t.marquee} />
 
       <div className="strip statbar reveal" data-stagger>

@@ -5,13 +5,14 @@ interface Props {
   t: Dict
   lang: string
   theme: string
-  onToggleLang: () => void
+  langHref: string
+  onToggleLang: (event: React.MouseEvent<HTMLAnchorElement>) => void
   onToggleTheme: () => void
 }
 
 const IDS = ['home', 'stack', 'work', 'experience', 'contact']
 
-export function Topbar({ t, lang, theme, onToggleLang, onToggleTheme }: Props) {
+export function Topbar({ t, lang, theme, langHref, onToggleLang, onToggleTheme }: Props) {
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState('home')
 
@@ -85,9 +86,9 @@ export function Topbar({ t, lang, theme, onToggleLang, onToggleTheme }: Props) {
       </a>
       {navLinks('nav nav-top')}
       <div className="toggles">
-        <button className="tbtn" onClick={onToggleLang} aria-label="language">
+        <a className="tbtn" href={langHref} hrefLang={lang === 'ar' ? 'en' : 'ar'} onClick={onToggleLang} aria-label={lang === 'ar' ? 'English' : 'العربية'}>
           {lang === 'ar' ? 'EN' : 'ع'}
-        </button>
+        </a>
         <button className="tbtn" onClick={onToggleTheme} aria-label="theme">
           {theme === 'dark' ? '☀' : '☾'}
         </button>

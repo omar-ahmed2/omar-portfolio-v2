@@ -12,7 +12,7 @@ export function Work({ t, lang }: { t: Dict; lang: Lang }) {
           <a className="wshot" href={p.url} target="_blank" rel="noopener">
             <picture>
               <source type="image/avif" srcSet={p.img.replace(/\.webp$/, '-800.avif')} />
-              <img src={p.img} alt={p.name.en} width={1280} height={800} loading="lazy" decoding="async" />
+              <img src={p.img} alt={p.name[lang]} width={1280} height={800} loading="lazy" decoding="async" />
             </picture>
           </a>
           <div>
