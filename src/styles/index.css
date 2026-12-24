@@ -153,6 +153,29 @@ mark.wm svg path{stroke:var(--orange);stroke-width:14;stroke-linecap:round;fill:
 .w-link svg{width:16px;height:16px;color:var(--orange)}
 .w-link:hover{color:var(--orange);text-shadow:0 0 18px var(--orange-glow)}
 
+/* ---- more work: compact grid ---- */
+.wmore{margin-top:30px;padding-top:70px;border-top:1px solid var(--line)}
+.wmore-head{margin-bottom:38px}
+.wmore-kick{font-family:'ThmS';font-size:15px;letter-spacing:2px;color:var(--orange);margin-bottom:8px}
+.wmore-title{font-family:'ThmD';font-weight:900;font-size:clamp(30px,3.4vw,48px);line-height:1.15}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:64px 5vw}
+.wcard{display:block;text-decoration:none;color:inherit}
+.wcard-shot{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.wcard-shot::before{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:0 0 0 1px var(--line-soft),0 24px 60px -34px rgba(0,0,0,.7);pointer-events:none;z-index:1}
+.wcard-shot img{width:100%;display:block;transition:transform .5s cubic-bezier(.22,1,.36,1),filter .35s;filter:saturate(.9)}
+.wcard:hover .wcard-shot{transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+.wcard:hover .wcard-shot img{transform:scale(1.025);filter:saturate(1)}
+.wcard-role{display:block;margin:20px 0 6px;font-family:'ThmS';font-size:13.5px;color:var(--lime)}
+.wcard-name{font-family:'ThmD';font-weight:900;font-size:clamp(24px,2.3vw,32px);line-height:1.2}
+.wcard-desc{color:var(--mut);font-size:16.5px;margin-top:8px;max-width:34em}
+.wcard .w-tags{margin-top:16px;gap:8px 16px}
+.wcard-go{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-family:'ThmS';font-size:15px;color:var(--ink);
+  border-bottom:2px solid var(--orange);padding-bottom:3px;transition:color .2s}
+.wcard-go svg{width:15px;height:15px;color:var(--orange);transition:transform .2s}
+.wcard:hover .wcard-go{color:var(--orange);text-shadow:0 0 18px var(--orange-glow)}
+.wcard:hover .wcard-go svg{transform:translate(2px,-2px)}
+
 /* ============ EXPERIENCE ============ */
 .xrow{display:grid;grid-template-columns:64px 1fr auto;gap:3vw;align-items:start;padding:44px 0;border-top:1px solid var(--line)}
 .xrow:last-of-type{border-bottom:1px solid var(--line)}
@@ -234,6 +257,8 @@ footer b{color:var(--ink)}
   .strip.stat{grid-template-columns:1fr;gap:18px}
   .wrow{grid-template-columns:1fr;gap:30px;padding:60px 0}
   .wrow:nth-child(even) .wshot{order:0}
+  .wgrid{grid-template-columns:1fr;gap:46px}
+  .wmore{padding-top:56px;margin-top:10px}
   .xrow{grid-template-columns:1fr;gap:14px}
   .x-when{padding-top:0}
   .edu-awards{grid-template-columns:1fr;gap:50px}
