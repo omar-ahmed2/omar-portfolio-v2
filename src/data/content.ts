@@ -21,6 +21,8 @@ export interface Dict {
   nowLong: string
   workKicker: string
   workTitle: string
+  moreKicker: string
+  moreTitle: string
   visit: string
   expKicker: string
   expTitle: string
@@ -63,6 +65,8 @@ export const T: Record<Lang, Dict> = {
     nowLong: 'حتى الآن',
     workKicker: 'منتجات وتجارب من شغلي',
     workTitle: 'أعمالي',
+    moreKicker: 'كمان من شغلي',
+    moreTitle: 'مشاريع تانية',
     visit: 'زيارة الموقع',
     expKicker: 'المشوار لحد دلوقتي',
     expTitle: 'خبرتي',
@@ -103,6 +107,8 @@ export const T: Record<Lang, Dict> = {
     nowLong: 'present',
     workKicker: 'Products and demos I built',
     workTitle: 'My Work',
+    moreKicker: 'More of my work',
+    moreTitle: 'Other projects',
     visit: 'Visit site',
     expKicker: 'The journey so far',
     expTitle: 'Experience',
@@ -153,6 +159,7 @@ export interface StackItem { name: string; icon: string }
 export interface Project {
   num: string
   meta: string
+  featured?: boolean
   name: LocalText
   role: LocalText
   desc: LocalText
@@ -164,6 +171,7 @@ export const PROJECTS: Project[] = [
   {
     num: '01',
     meta: 'React · TypeScript · PWA',
+    featured: true,
     name: { ar: 'ELKAWERA', en: 'ELKAWERA' },
     role: { ar: 'شريك مؤسس ومدير تقني', en: 'Co-Founder & CTO' },
     desc: {
@@ -182,6 +190,7 @@ export const PROJECTS: Project[] = [
   {
     num: '02',
     meta: 'React · TypeScript · Capacitor',
+    featured: true,
     name: { ar: 'فاكر', en: 'Fakkr (فاكر)' },
     role: { ar: 'صاحب الفكرة ومطوّر المنتج', en: 'Creator and product developer' },
     desc: {
@@ -198,21 +207,136 @@ export const PROJECTS: Project[] = [
   },
   {
     num: '03',
-    meta: 'React · Gemini AI',
-    name: { ar: 'CareerSync', en: 'CareerSync' },
-    role: { ar: 'مطوّر الواجهات · نسخة تجريبية', en: 'Front-End Developer · Demo' },
+    meta: 'HTML · CSS · JavaScript',
+    featured: true,
+    name: { ar: 'Boom Burger', en: 'Boom Burger' },
+    role: { ar: 'تصميم وبناء · ديمو لمطعم', en: 'Design & build · restaurant demo' },
     desc: {
-      ar: 'أداة لمراجعة السيرة الذاتية مقارنةً بوصف وظيفة. بنيت الواجهة اللي بتعرض درجة التوافق والكلمات المفتاحية الناقصة واقتراحات لتعديل السيرة الذاتية.',
-      en: 'A CV review demo that compares a résumé with a job description. I built the interface for reviewing match scores, missing keywords, and suggested edits.',
+      ar: 'موقع منيو لمطعم برجر: صورة لكل صنف، سعر الساندوتش والوجبة، وورقة تفاصيل بتفتح من المنيو، وزر طلب على واتساب. عربي الأول وبيشتغل على الموبايل زي الديسكتوب — عملته كديمو أعرض بيه على المطاعم.',
+      en: 'A burger restaurant menu site: dish photography, sandwich and meal prices, a detail sheet for every dish, and an order button that opens WhatsApp. Arabic-first, and it holds up on a phone as well as a desktop. Built as a demo to pitch restaurants.',
+    },
+    tags: [
+      { name: 'HTML', icon: 'html5' },
+      { name: 'CSS', icon: 'css3' },
+      { name: 'JavaScript', icon: 'javascript' },
+    ],
+    url: 'https://boom-burger-nu.vercel.app/',
+    img: '/assets/proj/boom.webp',
+  },
+  {
+    num: '04',
+    meta: 'React · TypeScript',
+    name: { ar: 'SIM.AI', en: 'SIM.AI' },
+    role: { ar: 'مطوّر واجهات · مشروع فريق', en: 'Front-End Developer · team project' },
+    desc: {
+      ar: 'مشروع فريق لنظام مراقبة حضّانات حديثي الولادة: كاميرا ذكية بتراقب الطفل وبتنبّه الطاقم الطبي. بنيت الواجهة اللي بتشرح النظام وبتعرض شاشة المتابعة.',
+      en: 'A team project: a neonatal incubator monitoring system where a camera watches each baby and alerts the medical team. I built the front end that presents the system and its monitoring screen.',
     },
     tags: [
       { name: 'React', icon: 'react' },
-      { name: 'Google Gemini', icon: 'googlegemini' },
       { name: 'TypeScript', icon: 'typescript' },
-      { name: 'Tailwind', icon: 'tailwindcss' },
     ],
-    url: 'https://career-sync-beta.vercel.app/',
-    img: '/assets/proj/careersync.webp',
+    url: 'https://frontend-department.vercel.app/',
+    img: '/assets/proj/simai.webp',
+  },
+  {
+    num: '05',
+    meta: 'React · TypeScript · Tailwind',
+    name: { ar: 'فيفي 50×50', en: 'Fifi 50×50' },
+    role: { ar: 'تصميم وبناء النظام', en: 'Designed and built the system' },
+    desc: {
+      ar: 'نظام إدارة لمحل منظفات: بيع من نقطة البيع، مخزون بوحدات مختلفة (كرتونة، علبة، لتر)، حسابات الشكك والعملاء، خزنة ومالية، جرد، وتقارير. عربي بالكامل ومبني يشتغل على تابلت في المحل.',
+      en: 'A management system for a household-goods shop: point-of-sale, stock across mixed units (carton, box, litre), customer credit accounts, cash and expenses, stocktakes and reports. Fully Arabic and built to run on a tablet at the counter.',
+    },
+    tags: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss' },
+    ],
+    url: 'https://50x50.vercel.app/',
+    img: '/assets/proj/vivi.webp',
+  },
+  {
+    num: '06',
+    meta: 'React · TypeScript · Tailwind',
+    name: { ar: 'Stockify', en: 'Stockify' },
+    role: { ar: 'مطوّر الواجهات', en: 'Front-end developer' },
+    desc: {
+      ar: 'نظام جرد فعلي لمقهى: أصناف وفئات، إدخال مخزون، صفحات عدّ، سجل تدقيق لكل حركة، ومؤشر لصحة المخزون مع تقارير.',
+      en: 'A physical stock-count system for a coffee shop: categories and items, stock-in, count pages, an audit ledger for every movement, and a stock-health meter with reports.',
+    },
+    tags: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss' },
+    ],
+    url: 'https://breadfast-coffee.vercel.app/',
+    img: '/assets/proj/stockify.webp',
+  },
+  {
+    num: '07',
+    meta: 'React · TypeScript · Tailwind',
+    name: { ar: 'Planora', en: 'Planora' },
+    role: { ar: 'مطوّر المنتج', en: 'Product developer' },
+    desc: {
+      ar: 'منتج لإدارة شغل الفريلانس: مساحات عمل، مشاريع، مهام بكانبان ومواعيد نهائية، كالندر، وعملاء وملاحظات.',
+      en: 'A workspace for freelance work: workspaces, projects, kanban tasks with deadlines, a calendar, plus clients and notes.',
+    },
+    tags: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss' },
+    ],
+    url: 'https://planora-delta.vercel.app/',
+    img: '/assets/proj/planora.webp',
+  },
+  {
+    num: '08',
+    meta: 'React · TypeScript',
+    name: { ar: 'نظام المخازن', en: 'Makhzan' },
+    role: { ar: 'مطوّر الواجهات', en: 'Front-end developer' },
+    desc: {
+      ar: 'نظام مخزن وحسابات: منتجات وفئات وموردين وعملاء، فواتير بيع وتوريد، تحصيلات ومدفوعات، خزنة كاش، تقارير، وصلاحيات لكل مستخدم.',
+      en: 'A warehouse and accounts system: products, categories, suppliers and customers, sales and supply invoices, collections and payments, a cash treasury, reports and per-user permissions.',
+    },
+    tags: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+    ],
+    url: 'https://makhzan.vercel.app/',
+    img: '/assets/proj/makhzan.webp',
+  },
+  {
+    num: '09',
+    meta: 'React · TypeScript',
+    name: { ar: 'Kids Area', en: 'Kids Area' },
+    role: { ar: 'مطوّر الواجهات', en: 'Front-end developer' },
+    desc: {
+      ar: 'نظام إدارة منطقة ألعاب أطفال: تسجيل دخول الأطفال والجلسات النشطة، كافتيريا، شيفتات بتقفيل صندوق ومطابقة كاش، فروع متعددة، تقارير، وصلاحيات (سوبر أدمن، مدير فرع، استقبال).',
+      en: 'A management system for a kids play area: child check-in and active sessions, a cafeteria, shifts that close and reconcile the cash drawer, multiple branches, reports, and roles for super admin, branch manager and reception.',
+    },
+    tags: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+    ],
+    url: 'https://kidsarea-mu.vercel.app/',
+    img: '/assets/proj/kidsarea.webp',
+  },
+  {
+    num: '10',
+    meta: 'React · TypeScript',
+    name: { ar: 'NOVA', en: 'NOVA' },
+    role: { ar: 'تصميم وبناء', en: 'Design & build' },
+    desc: {
+      ar: 'واجهة متجر ملابس: هيرو، تصنيفات، شبكة منتجات، وصفحة منتج — تصميم وبناء.',
+      en: 'A fashion storefront: hero, categories, a product grid and a product page. Designed and built.',
+    },
+    tags: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+    ],
+    url: 'https://ecommerce-vert-zeta-42.vercel.app/',
+    img: '/assets/proj/nova.webp',
   },
 ]
 
